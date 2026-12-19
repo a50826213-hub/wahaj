@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>وَهَج · Wahaj</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600&family=Sora:wght@500;600&family=Reem+Kufi:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080f;--g:rgba(255,255,255,.055);--gb:rgba(255,255,255,.11);--ink:#eceefb;--mute:#8b90ad;--a:#7c8cff;--b:#38e0c5;--c:#c77dff;--err:#ff8a80;--col:780px}
+*{box-sizing:border-box}
+html,body{height:100dvh;margin:0}
+body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,system-ui,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+body::before,body::after{content:"";position:fixed;width:50vmax;height:50vmax;border-radius:50%;filter:blur(120px);opacity:.3;z-index:0;pointer-events:none}
+body::before{background:var(--a);top:-20vmax;left:-14vmax}
+body::after{background:var(--b);bottom:-24vmax;right:-14vmax;opacity:.18}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--b);outline-offset:2px}
+a{color:var(--b)}
+.shell{position:relative;z-index:1;height:100%;display:flex;direction:ltr}
+.rail{width:68px;flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 0;border-inline-end:1px solid var(--gb);background:rgba(255,255,255,.02)}
+.rail .sp{flex:1}
+.rail .wm{display:none}
+.rb{width:44px;height:44px;border-radius:14px;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink);font-size:14px;font-weight:600}
+.rb:hover{background:var(--g)}
+.logo{width:34px;height:34px;border-radius:50%;background:conic-gradient(from 200deg,var(--a),var(--c),var(--b),var(--a));box-shadow:0 0 24px rgba(124,140,255,.6);animation:spin 16s linear infinite;flex:none;margin-bottom:10px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+html[dir=rtl] .main{direction:rtl}html[dir=ltr] .main{direction:ltr}
+.top{padding:18px 28px 0}
+.wm{display:inline-flex;align-items:baseline;background:linear-gradient(95deg,#fff,var(--b) 55%,var(--a));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 16px rgba(124,140,255,.55))}
+.wm b{font-weight:600}
+html[lang=ar] .wm .en,html[lang=en] .wm .ar{display:none}
+.wm .en{font-family:Sora,"Segoe UI",system-ui,sans-serif;font-size:1.1em;letter-spacing:.07em}
+.wm .ar{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;font-size:1.3em}
+.top .wm{font-size:22px}.wm.big{font-size:46px;margin:10px 0 6px}
+.chip{background:var(--g);border:1px solid var(--gb);border-radius:999px;padding:7px 14px;cursor:pointer;font-size:14px}
+.chip:hover{border-color:var(--a)}.chip.sm{padding:4px 11px;font-size:12px}
+#log{flex:1;overflow-y:auto;padding:12px max(16px,calc((100% - var(--col))/2)) 20px;display:flex;flex-direction:column;gap:18px}
+.msg{line-height:1.9;white-space:pre-wrap;overflow-wrap:anywhere}
+.me{align-self:flex-start;max-width:82%;padding:10px 18px;border-radius:22px;border:1px solid var(--gb);background:linear-gradient(135deg,rgba(124,140,255,.3),rgba(199,125,255,.2))}
+.ai{align-self:stretch;padding:2px}
+.err{color:var(--err)}
+.msg pre{background:rgba(0,0,0,.4);padding:12px;border-radius:12px;overflow-x:auto;direction:ltr;text-align:left;white-space:pre;margin:8px 0}
+.msg code{direction:ltr;unicode-bidi:embed}
+.acts{display:flex;gap:2px;margin-top:6px;white-space:normal}
+.empty{margin:auto;text-align:center;color:var(--mute);max-width:400px;line-height:2}
+.empty .logo{width:68px;height:68px;margin:0 auto;box-shadow:0 0 60px rgba(124,140,255,.65)}
+.hint{color:var(--mute);font-size:13px;margin:6px 0 0;line-height:1.7}
+.compwrap{padding:6px max(14px,calc((100% - var(--col))/2)) max(10px,env(safe-area-inset-bottom))}
+.comp,#dock{position:relative;border-radius:30px;background:rgba(16,18,32,.8);backdrop-filter:blur(18px);box-shadow:0 0 60px rgba(124,140,255,.2),0 10px 40px rgba(0,0,0,.45)}
+.comp{padding:14px 16px 10px;transition:box-shadow .3s}
+.comp::before,#dock::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:linear-gradient(120deg,var(--a),var(--c),var(--b),var(--a));background-size:300% 300%;animation:flow 9s linear infinite;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.5;pointer-events:none;transition:opacity .3s}
+.comp:focus-within{box-shadow:0 0 90px rgba(124,140,255,.4),0 10px 40px rgba(0,0,0,.45)}.comp:focus-within::before{opacity:1}
+@keyframes flow{to{background-position:300% 0}}
+textarea{width:100%;display:block;resize:none;border:0;background:none;outline:0;padding:2px 4px 8px;line-height:1.7;max-height:180px;font-size:16px}
+.crow{display:flex;align-items:center;gap:6px}.crow .sp{flex:1}
+.ib{width:40px;height:40px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink);flex:none}
+.ib:hover{background:var(--g)}.ib.sm{width:32px;height:32px}.ib.sm svg{width:17px;height:17px}
+.ib.on{background:var(--err);color:#1a0505}
+.live{background:linear-gradient(135deg,var(--c),var(--a));color:#fff;box-shadow:0 0 24px rgba(199,125,255,.55)}
+.send{width:40px;height:40px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--a),var(--b));color:#06101a;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 0 24px rgba(56,224,197,.5)}
+.send:disabled{opacity:.45}
+html[dir=rtl] .send svg{transform:scaleX(-1)}
+.comp:not(.has-text) #send,.comp.has-text #liveBtn{display:none}
+.note{text-align:center;color:var(--mute);font-size:12px;margin:8px 0 0}
+.orb{width:84px;aspect-ratio:1;border-radius:50%;border:0;cursor:pointer;background:radial-gradient(circle at 32% 30%,#fff 0,var(--b) 18%,var(--a) 50%,var(--c) 100%);box-shadow:0 0 60px rgba(124,140,255,.65),0 0 110px rgba(56,224,197,.3)}
+.s-listening .orb{animation:pulse 1.8s ease-in-out infinite}
+.s-thinking .orb{animation:spin 1.4s linear infinite;filter:saturate(.6)}
+.s-speaking .orb{animation:talk .7s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.09)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes talk{0%,100%{transform:scale(1)}30%{transform:scale(1.14)}65%{transform:scale(.96)}}
+#dock{display:none;padding:14px 16px 12px;text-align:center;overflow:hidden}
+.islive #dock{display:block}.islive .comp{display:none}
+#dock .glow{position:absolute;inset-inline:0;bottom:-44px;height:140px;pointer-events:none;background:radial-gradient(ellipse 70% 100% at 50% 100%,rgba(56,224,197,.75),rgba(124,140,255,.45) 45%,transparent 72%);filter:blur(16px);transform-origin:bottom;animation:up .9s ease-out both,breathe 3.2s ease-in-out .9s infinite}
+.s-thinking .glow{opacity:.6;animation:up .9s ease-out both,breathe 1.4s ease-in-out .9s infinite!important}
+.s-speaking .glow{animation:up .9s ease-out both,breathe .8s ease-in-out .9s infinite!important}
+.s-muted .glow{opacity:.12;animation:none!important}
+@keyframes up{from{transform:translateY(70%) scaleY(.4);opacity:0}}
+@keyframes breathe{50%{transform:scaleY(1.28);opacity:.82}}
+.dockrow{position:relative;display:flex;align-items:center;justify-content:center;gap:30px}
+#ltx{position:relative;color:var(--mute);font-size:14px;line-height:1.7;min-height:2.4em;max-height:3.4em;overflow:hidden;margin-bottom:8px}
+.dockmeta{position:relative;display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px;font-size:14px;flex-wrap:wrap}
+#lst::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--b);box-shadow:0 0 10px var(--b);margin-inline-end:8px}
+.s-muted #lst::before{background:var(--err);box-shadow:none}
+.ib.end{background:var(--err);color:#1a0505}
+.ib.off{background:rgba(255,138,128,.2);box-shadow:inset 0 0 0 1px var(--err)}
+.sl{display:none}.off .sl{display:block}
+dialog{border:1px solid var(--gb);border-radius:20px;background:rgba(18,20,34,.94);backdrop-filter:blur(24px);color:var(--ink);width:min(500px,94vw);max-height:92vh;padding:22px;box-shadow:0 0 80px rgba(124,140,255,.25)}
+dialog::backdrop{background:rgba(3,4,9,.7)}
+dialog h2{margin:0 0 4px;font-size:20px}
+dialog label{display:block;margin:15px 0 6px;font-size:14px;font-weight:500}
+dialog input[type=text],dialog input[type=password],dialog select,dialog textarea{width:100%;padding:10px 12px;border:1px solid var(--gb);border-radius:10px;background:rgba(255,255,255,.05);font-size:15px}
+dialog option{background:#161a2c}
+dialog input[type=range]{width:100%;accent-color:var(--a)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chk{display:flex;gap:8px;align-items:center;margin-top:16px}.chk label{margin:0}
+.actions{display:flex;gap:8px;margin-top:22px}
+@media(max-width:720px){.shell{flex-direction:column}.rail{width:100%;height:56px;flex-direction:row;padding:0 12px;border-inline-end:0;border-bottom:1px solid var(--gb)}.rail .logo{margin:0;width:30px;height:30px}.rail .wm{display:inline-flex;font-size:19px;margin-inline-start:4px}.top{display:none}.msg.me{max-width:90%}}
+@media (prefers-reduced-motion:reduce){.logo,.glow,.orb,.comp::before,#dock::before{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="logo"></div>
+    <span class="wm"><b class="en">Wahaj</b><b class="ar">وهج</b></span>
+    <button class="rb" id="clear" type="button" data-tt="new"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.4 2.6a2 2 0 0 1 2.9 2.9L12 14.8l-4 1 1-4z"/></svg></button>
+    <button class="rb" id="openSet" type="button" data-tt="set"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+    <span class="sp"></span>
+    <button class="rb" id="ui" type="button" title="Language · اللغة"></button>
+  </aside>
+  <div class="main" id="app">
+    <div class="top"><span class="wm"><b class="en">Wahaj</b><b class="ar">وهج</b></span></div>
+    <div id="log" aria-live="polite"></div>
+    <div class="compwrap">
+      <form id="form" class="comp">
+        <textarea id="box" rows="1" data-ph="ph" aria-label="message"></textarea>
+        <div class="crow">
+          <button class="chip sm" id="modelchip" type="button" dir="ltr"></button>
+          <span class="sp"></span>
+          <button class="ib" id="mic" type="button" data-tt="mic"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+          <button class="ib live" id="liveBtn" type="button" data-tt="live"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></button>
+          <button class="send" id="send" type="submit" aria-label="send"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z" fill="currentColor" stroke="none"/></svg></button>
+        </div>
+      </form>
+      <div id="dock" class="s-listening">
+        <div class="glow"></div>
+        <div id="ltx"></div>
+        <div class="dockrow">
+          <button class="ib" id="mute" type="button" data-tt="mute"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/><line class="sl" x1="4" y1="4" x2="20" y2="20"/></svg></button>
+          <button class="orb" id="orb" type="button" aria-label="orb"></button>
+          <button class="ib end" id="lend" type="button" data-tt="end"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="dockmeta"><span id="lst"></span><button class="chip sm" id="llang" type="button"></button><button class="chip sm" id="vchip" type="button" data-t="voice"></button></div>
+      </div>
+      <p class="note" data-t="note"></p>
+    </div>
+  </div>
+</div>
+
+<dialog id="set">
+  <h2 data-t="set"></h2>
+  <label for="prov" data-t="prov"></label>
+  <select id="prov">
+    <option value="gemini">Google Gemini</option>
+    <option value="openai">OpenAI</option>
+    <option value="anthropic">Anthropic Claude</option>
+    <option value="compat">OpenRouter / Groq / Custom</option>
+  </select>
+  <label for="key">API key</label>
+  <input type="password" id="key" autocomplete="off" dir="ltr">
+  <p class="hint" id="khint"></p>
+  <div id="basewrap"><label for="base">Base URL</label><input type="text" id="base" dir="ltr" placeholder="https://openrouter.ai/api/v1"></div>
+  <label for="model" data-t="model"></label>
+  <input type="text" id="model" list="mlist" dir="ltr"><datalist id="mlist"></datalist>
+  <label for="sys" data-t="sys"></label>
+  <textarea id="sys" rows="3"></textarea>
+  <div class="two">
+    <div><label for="vlang" data-t="vlang"></label>
+      <select id="vlang"><option value="ar-EG">العربية (مصر)</option><option value="ar-SA">العربية (السعودية)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option></select></div>
+    <div><label for="rate" data-t="rate"></label><input type="range" id="rate" min="0.7" max="1.5" step="0.05"></div>
+  </div>
+  <label for="eng" data-t="eng"></label>
+  <select id="eng"><option value="browser">Browser · المتصفح</option><option value="gemini">Gemini · طبيعي Natural</option><option value="openai">OpenAI · طبيعي Natural</option></select>
+  <label for="voice" data-t="voice"></label>
+  <div class="two" style="grid-template-columns:1fr auto"><select id="voice"></select><button class="chip" id="test" type="button" data-t="test"></button></div>
+  <p class="hint" id="enghint"></p>
+  <label for="temp" data-t="temp"></label><input type="range" id="temp" min="0" max="1" step="0.1">
+  <div class="chk"><input type="checkbox" id="speak"><label for="speak" data-t="speak"></label></div>
+  <div class="actions"><button class="chip" id="save" type="button" data-t="save" style="background:linear-gradient(135deg,var(--a),var(--b));color:#06101a;border:0;font-weight:600"></button><button class="chip" id="close" type="button" data-t="close"></button></div>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+const L={
+ar:{new:'محادثة جديدة',set:'الإعدادات',prov:'مزوّد الذكاء الاصطناعي',model:'النسخة (الموديل)',sys:'شخصية المساعد',vlang:'لغة الصوت',rate:'سرعة القراءة',temp:'درجة الإبداع',speak:'اقرأ الردود بصوت عالٍ',save:'حفظ',close:'إغلاق',end:'إنهاء',lv:'مباشر',mute:'كتم الميكروفون',note:'وهج نموذج ذكاء اصطناعي وقد يخطئ.',cp:'نسخ',ls:'استماع',m:'الميكروفون مكتوم',eng:'محرّك الصوت',voice:'الصوت',test:'تجربة',enghint:{browser:'مجاني. في Edge جرّب الأصوات Natural (مثل Salma وShakir)، أو أضف أصواتًا من إعدادات ويندوز › الوقت واللغة › الكلام.',gemini:'صوت طبيعي عبر مفتاح Gemini (يُحسب على استهلاكك).',openai:'صوت طبيعي عبر مفتاح OpenAI (مدفوع بالاستهلاك).'},sample:'أهلًا بك في وهج. هذا هو الصوت الذي سأرد به عليك.',fileh:'الملف مفتوح من جهازك، فالمتصفح يسأل عن الميكروفون كل مرة. ارفعه على موقع https وستسمح مرة واحدة فقط.',ph:'اسأل وهج...',live:'محادثة مباشرة',mic:'إملاء بالصوت',
+ nokey:'أدخل مفتاح API من الإعدادات أولًا.',nomodel:'اكتب اسم الموديل في الإعدادات.',empty0:'ابدأ من الإعدادات: اختر المزوّد وأدخل مفتاح API.',empty1:'اكتب سؤالك، أو اضغط زر الموجة لمحادثة صوتية مباشرة.',
+ sysph:'مثال: أنت مساعد راقٍ ومختصر، ترد بلغة المستخدم.',liveSys:'Reply in the user\'s language, in 1-3 short spoken sentences, no markdown or lists.',
+ l:'أستمع إليك...',t:'أفكّر...',s:'أتحدث... المس للمقاطعة',nosr:'المتصفح لا يدعم التعرف على الصوت. استخدم Chrome أو Edge.',nomic:'اسمح للمتصفح باستخدام الميكروفون.',emptyr:'جاء الرد فارغًا. جرّب صياغة أخرى.',
+ keyhint:{gemini:'من aistudio.google.com/apikey',openai:'من platform.openai.com/api-keys',anthropic:'من console.anthropic.com',compat:'مفتاح الخدمة التي اخترتها'},ll:'العربية ⇄ English'},
+en:{new:'New chat',set:'Settings',prov:'AI provider',model:'Model',sys:'Assistant persona',vlang:'Voice language',rate:'Speech speed',temp:'Creativity',speak:'Read replies aloud',save:'Save',close:'Close',end:'End',lv:'Live',mute:'Mute microphone',note:'Wahaj is AI and can make mistakes.',cp:'Copy',ls:'Listen',m:'Mic muted',eng:'Voice engine',voice:'Voice',test:'Test',enghint:{browser:'Free. In Edge try the Natural voices, or add voices in Windows Settings › Time & language › Speech.',gemini:'Natural voice via your Gemini key (counts toward usage).',openai:'Natural voice via your OpenAI key (pay per use).'},sample:'Hello, this is how I will sound when I reply.',fileh:'This file is opened from your device, so the browser asks for the mic every time. Host it on https and you will only allow it once.',ph:'Ask Wahaj...',live:'Live conversation',mic:'Dictate',
+ nokey:'Add your API key in Settings first.',nomodel:'Enter a model name in Settings.',empty0:'Start in Settings: pick a provider and add your API key.',empty1:'Type a question, or tap the wave button for a live voice conversation.',
+ sysph:'e.g. You are a polished, concise assistant who replies in the user\'s language.',liveSys:'Reply in the user\'s language, in 1-3 short spoken sentences, no markdown or lists.',
+ l:'Listening...',t:'Thinking...',s:'Speaking... tap to interrupt',nosr:'This browser has no speech recognition. Use Chrome or Edge.',nomic:'Allow microphone access in your browser.',emptyr:'The reply was empty. Try rephrasing.',
+ keyhint:{gemini:'Get one at aistudio.google.com/apikey',openai:'Get one at platform.openai.com/api-keys',anthropic:'Get one at console.anthropic.com',compat:'Key for the service you chose'},ll:'العربية ⇄ English'}};
+const PM={gemini:['gemini-2.5-flash','gemini-2.5-pro','gemini-2.5-flash-lite'],openai:['gpt-4o-mini','gpt-4o'],anthropic:['claude-sonnet-5-5','claude-haiku-5-5','claude-opus-5-5'],compat:['openai/gpt-4o-mini','meta-llama/llama-3.3-70b-instruct']};
+let cfg={ui:'ar',prov:'gemini',keys:{},models:{},base:'',sys:'',vlang:'ar-EG',rate:1,temp:0.7,speak:false,eng:'browser',bvoice:'',cvoice:{gemini:'Kore',openai:'coral'}},hist=[];
+try{Object.assign(cfg,JSON.parse(localStorage.getItem('wahaj')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('wahaj',JSON.stringify(cfg))}catch(e){}};
+const T=k=>L[cfg.ui][k];
+
+function applyUI(){
+  document.documentElement.lang=cfg.ui;document.documentElement.dir=cfg.ui==='ar'?'rtl':'ltr';
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));
+  document.querySelectorAll('[data-tt]').forEach(e=>e.title=T(e.dataset.tt));
+  $('sys').placeholder=T('sysph');$('ui').textContent=cfg.ui==='ar'?'EN':'ع';$('llang').textContent=T('ll');document.title=cfg.ui==='ar'?'وهج':'Wahaj';chipTxt();
+  if(!hist.length)empty();
+}
+$('ui').onclick=()=>{cfg.ui=cfg.ui==='ar'?'en':'ar';save();applyUI()};
+
+function fill(){
+  const p=cfg.prov;$('prov').value=p;$('key').value=cfg.keys[p]||'';$('model').value=cfg.models[p]||PM[p][0];
+  $('mlist').innerHTML=PM[p].map(m=>'<option value="'+m+'">').join('');$('khint').textContent=T('keyhint')[p];
+  $('basewrap').style.display=p==='compat'?'block':'none';$('base').value=cfg.base;
+  $('sys').value=cfg.sys;$('vlang').value=cfg.vlang;$('eng').value=cfg.eng;fillVoices();$('rate').value=cfg.rate;$('temp').value=cfg.temp;$('speak').checked=cfg.speak;
+}
+const VOICES={gemini:['Kore','Puck','Charon','Aoede','Fenrir','Zephyr'],openai:['coral','nova','shimmer','alloy','onyx','echo']};
+const score=v=>/natural|neural/i.test(v.name)?3:/online|google/i.test(v.name)?2:0;
+const vlist=l=>speechSynthesis.getVoices().filter(v=>v.lang.slice(0,2)===l.slice(0,2)).sort((a,b)=>score(b)-score(a));
+function fillVoices(){
+  const e=$('eng').value,list=e==='browser'?vlist($('vlang').value).map(v=>v.name):VOICES[e];
+  $('voice').innerHTML=list.map(n=>'<option>'+n+'</option>').join('');
+  const cur=e==='browser'?cfg.bvoice:cfg.cvoice[e];if(list.includes(cur))$('voice').value=cur;
+  $('enghint').textContent=T('enghint')[e];
+}
+function readVoice(){
+  cfg.eng=$('eng').value;cfg.vlang=$('vlang').value;cfg.rate=+$('rate').value;const v=$('voice').value;
+  if(v){if(cfg.eng==='browser')cfg.bvoice=v;else cfg.cvoice[cfg.eng]=v}
+}
+$('eng').onchange=$('vlang').onchange=fillVoices;
+if(window.speechSynthesis)speechSynthesis.onvoiceschanged=()=>{if($('set').open)fillVoices()};
+$('test').onclick=()=>{readVoice();say(T('sample'))};
+$('prov').onchange=()=>{cfg.keys[cfg.prov]=$('key').value.trim();cfg.models[cfg.prov]=$('model').value.trim();cfg.prov=$('prov').value;fill()};
+$('openSet').onclick=()=>{fill();$('set').showModal()};
+$('close').onclick=()=>$('set').close();
+$('save').onclick=()=>{
+  cfg.prov=$('prov').value;cfg.keys[cfg.prov]=$('key').value.trim();cfg.models[cfg.prov]=$('model').value.trim();cfg.base=$('base').value.trim();
+  cfg.sys=$('sys').value.trim();readVoice();cfg.temp=+$('temp').value;cfg.speak=$('speak').checked;
+  save();$('set').close();chipTxt();if(!hist.length)empty();
+};
+
+const log=$('log'),box=$('box'),sendBtn=$('send');
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const md=t=>esc(t).replace(/```(\w*)\n?([\s\S]*?)```/g,(m,l,c)=>'<pre><code>'+c+'</code></pre>').replace(/`([^`\n]+)`/g,'<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>');
+function add(role,text,err){
+  const e=log.querySelector('.empty');if(e)e.remove();
+  const d=document.createElement('div');d.className='msg '+(role==='user'?'me':'ai')+(err?' err':'');
+  role==='user'||err?d.textContent=text:d.innerHTML=md(text);
+  log.appendChild(d);log.scrollTop=log.scrollHeight;return d;
+}
+const WM='<span class="wm big"><b class="en">Wahaj</b><b class="ar">وهج</b></span>';
+function empty(){log.innerHTML='<div class="empty"><div class="logo"></div>'+WM+'<p>'+T(cfg.keys[cfg.prov]?'empty1':'empty0')+'</p>'+(location.protocol==='file:'?'<p class="hint">'+T('fileh')+'</p>':'')+'</div>'}
+function chipTxt(){$('modelchip').textContent=cfg.models[cfg.prov]||PM[cfg.prov][0]}
+function acts(w,t){
+  const d=document.createElement('div');d.className='acts';const S='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">';
+  d.innerHTML='<button class="ib sm" data-a="cp" title="'+T('cp')+'">'+S+'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></svg></button><button class="ib sm" data-a="ls" title="'+T('ls')+'">'+S+'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/></svg></button>';
+  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='cp'){navigator.clipboard&&navigator.clipboard.writeText(t)}else say(t)};
+  w.appendChild(d);
+}
+$('modelchip').onclick=$('vchip').onclick=()=>$('openSet').click();
+$('clear').onclick=()=>{hist=[];stopSpeak();empty()};
+
+async function call(live){
+  const p=cfg.prov,key=cfg.keys[p],model=cfg.models[p]||PM[p][0];
+  const sys=[cfg.sys,live?T('liveSys'):''].filter(Boolean).join('\n');
+  let url,headers={'Content-Type':'application/json'},body,pick;
+  if(p==='gemini'){
+    url='https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent';headers['x-goog-api-key']=key;
+    body={contents:hist.map(m=>({role:m.role==='user'?'user':'model',parts:[{text:m.text}]})),generationConfig:{temperature:cfg.temp}};
+    if(sys)body.system_instruction={parts:[{text:sys}]};
+    pick=d=>((d.candidates||[])[0]?.content?.parts||[]).map(x=>x.text||'').join('');
+  }else if(p==='anthropic'){
+    url='https://api.anthropic.com/v1/messages';headers['x-api-key']=key;headers['anthropic-version']='2023-06-01';headers['anthropic-dangerous-direct-browser-access']='true';
+    body={model,max_tokens:2048,temperature:cfg.temp,messages:hist.map(m=>({role:m.role,content:m.text}))};if(sys)body.system=sys;
+    pick=d=>(d.content||[]).map(x=>x.text||'').join('');
+  }else{
+    const base=p==='openai'?'https://api.openai.com/v1':cfg.base.replace(/\/+$/,'');
+    if(!base)throw new Error('Base URL?');
+    url=base+'/chat/completions';headers.Authorization='Bearer '+key;
+    body={model,temperature:cfg.temp,messages:(sys?[{role:'system',content:sys}]:[]).concat(hist.map(m=>({role:m.role,content:m.text})))};
+    pick=d=>d.choices?.[0]?.message?.content||'';
+  }
+  const r=await fetch(url,{method:'POST',headers,body:JSON.stringify(body)});
+  const d=await r.json().catch(()=>({}));
+  if(!r.ok)throw new Error(d.error?.message||(typeof d.error==='string'?d.error:'HTTP '+r.status));
+  const out=pick(d);if(!out)throw new Error(T('emptyr'));return out;
+}
+async function ask(text,live){
+  if(!cfg.keys[cfg.prov]){add('ai',T('nokey'),1);return null}
+  add('user',text);hist.push({role:'user',text});
+  const w=add('ai','...');sendBtn.disabled=true;
+  try{const out=await call(live);hist.push({role:'assistant',text:out});w.innerHTML=md(out);acts(w,out);if(!live&&cfg.speak)say(out);return out}
+  catch(e){hist.pop();w.className='msg ai err';w.textContent=e.message;return null}
+  finally{sendBtn.disabled=false;log.scrollTop=log.scrollHeight}
+}
+let aud=null,ttsId=0;
+function stopSpeak(){ttsId++;if(window.speechSynthesis)speechSynthesis.cancel();if(aud){aud.pause();aud=null}}
+function wav(b64){
+  const bin=atob(b64),n=bin.length,buf=new ArrayBuffer(44+n),v=new DataView(buf);
+  const w=(o,t)=>{for(let i=0;i<t.length;i++)v.setUint8(o+i,t.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+n,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,24000,true);v.setUint32(28,48000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n,true);
+  for(let i=0;i<n;i++)v.setUint8(44+i,bin.charCodeAt(i));
+  return new Blob([buf],{type:'audio/wav'});
+}
+async function cloudBlob(t){
+  if(cfg.eng==='gemini'){
+    const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':cfg.keys.gemini||''},
+      body:JSON.stringify({contents:[{parts:[{text:t}]}],generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:cfg.cvoice.gemini}}}}})});
+    const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error?.message||'TTS '+r.status);
+    return wav(d.candidates[0].content.parts[0].inlineData.data);
+  }
+  const r=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+(cfg.keys.openai||'')},body:JSON.stringify({model:'gpt-4o-mini-tts',voice:cfg.cvoice.openai,input:t})});
+  if(!r.ok)throw new Error((await r.json().catch(()=>({}))).error?.message||'TTS '+r.status);
+  return r.blob();
+}
+function browserSay(t,done,id){
+  if(!window.speechSynthesis){done&&done();return}
+  const u=new SpeechSynthesisUtterance(t),ar=/[\u0600-\u06FF]/.test(t);
+  u.lang=ar?(cfg.vlang.startsWith('ar')?cfg.vlang:'ar-EG'):(cfg.vlang.startsWith('en')?cfg.vlang:'en-US');
+  const v=speechSynthesis.getVoices().find(x=>x.name===cfg.bvoice&&x.lang.slice(0,2)===u.lang.slice(0,2))||vlist(u.lang)[0];
+  if(v)u.voice=v;u.rate=cfg.rate;u.onend=u.onerror=()=>{if(id===ttsId&&done)done()};speechSynthesis.speak(u);
+}
+async function say(t,done){
+  stopSpeak();const id=ttsId;t=t.replace(/[`*#_]/g,'');
+  if(cfg.eng!=='browser'){
+    try{
+      const b=await cloudBlob(t);if(id!==ttsId)return;
+      aud=new Audio(URL.createObjectURL(b));aud.playbackRate=cfg.rate;
+      aud.onended=aud.onerror=()=>{aud=null;done&&done()};await aud.play();return;
+    }catch(e){if(id!==ttsId)return;add('ai',e.message,1)}
+  }
+  browserSay(t,done,id);
+}
+$('form').onsubmit=e=>{e.preventDefault();const t=box.value.trim();if(!t||sendBtn.disabled)return;box.value='';box.style.height='auto';$('form').classList.remove('has-text');ask(t)};
+box.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}});
+box.addEventListener('input',()=>{box.style.height='auto';box.style.height=Math.min(box.scrollHeight,180)+'px';$('form').classList.toggle('has-text',!!box.value.trim())});
+
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null,live=false;
+$('mic').onclick=()=>{
+  if(!SR){add('ai',T('nosr'),1);return}
+  if(rec){rec.stop();return}
+  rec=new SR();rec.lang=cfg.vlang;
+  rec.onstart=()=>$('mic').classList.add('on');
+  rec.onresult=e=>{box.value=(box.value+' '+e.results[0][0].transcript).trim();box.dispatchEvent(new Event('input'))};
+  rec.onerror=e=>{if(e.error==='not-allowed')add('ai',T('nomic'),1)};
+  rec.onend=()=>{$('mic').classList.remove('on');rec=null;box.focus()};rec.start();
+};
+
+/* Live voice conversation */
+let muted=false;
+function state(s){$('dock').className='s-'+s;$('lst').textContent=T(s==='muted'?'m':s[0])}
+function listen(){
+  if(!live)return;if(muted){state('muted');return}
+  state('listening');$('ltx').textContent='';
+  let got='';rec=new SR();rec.lang=cfg.vlang;rec.interimResults=true;
+  rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;got=t;$('ltx').textContent=t};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){add('ai',T('nomic'),1);stopLive()}};
+  rec.onend=async()=>{
+    rec=null;if(!live||muted)return;
+    if(!got.trim()){setTimeout(listen,250);return}
+    state('thinking');const out=await ask(got.trim(),true);
+    if(!live)return;
+    if(out){state('speaking');$('ltx').textContent=out;say(out,()=>live&&listen())}else setTimeout(listen,600);
+  };
+  try{rec.start()}catch(e){setTimeout(listen,400)}
+}
+function startLive(){
+  if(!SR){add('ai',T('nosr'),1);return}
+  if(!cfg.keys[cfg.prov]){add('ai',T('nokey'),1);return}
+  live=true;muted=false;$('mute').classList.remove('off');$('app').classList.add('islive');
+  if(rec)rec.stop();listen();
+}
+function stopLive(){live=false;stopSpeak();if(rec){try{rec.abort()}catch(e){}rec=null}$('app').classList.remove('islive')}
+$('liveBtn').onclick=startLive;$('lend').onclick=stopLive;
+$('mute').onclick=()=>{
+  muted=!muted;$('mute').classList.toggle('off',muted);
+  if(muted){if(rec){try{rec.abort()}catch(e){}rec=null}if($('dock').className==='s-listening')state('muted')}
+  else if($('dock').className==='s-muted')listen();
+};
+$('orb').onclick=()=>{if(live&&$('dock').className==='s-speaking'){stopSpeak();listen()}};
+$('llang').onclick=()=>{cfg.vlang=cfg.vlang.startsWith('ar')?'en-US':'ar-EG';save();if(rec)rec.stop()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&live)stopLive()});
+
+applyUI();
+</script>
+</body>
+</html>
