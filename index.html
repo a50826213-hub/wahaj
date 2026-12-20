@@ -488,6 +488,10 @@ html,body{overflow-x:clip}
 /* ---- v9: welcome halo not clipped ---- */
 .empty{padding-top:88px;overflow:visible}
 #log>.empty{overflow:visible}
+
+/* ---- v10: mic + live orb stay together on narrow screens ---- */
+.vgrp{display:contents}
+@media(max-width:768px){.vgrp{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;flex:none}}
 </style>
 </head>
 <body>
@@ -545,8 +549,8 @@ html,body{overflow-x:clip}
           <button class="chip sm" id="modelchip" type="button" dir="ltr"></button>
           <span class="anch"><button class="chip sm" id="dlchip" type="button" aria-haspopup="true" aria-expanded="false"></button><div id="dlmenu" class="dlmenu" role="menu" hidden><button type="button" role="menuitem" data-d="std" data-t="dl_std"></button><button type="button" role="menuitem" data-d="eg" data-t="dl_eg"></button><button type="button" role="menuitem" data-d="sa" data-t="dl_sa"></button><button type="button" role="menuitem" data-d="lv" data-t="dl_lv"></button><button type="button" role="menuitem" data-d="ma" data-t="dl_ma"></button></div></span>
           <span class="sp"></span>
-          <button class="ib" id="mic" type="button" data-tt="mic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
-          <button class="ib live" id="liveBtn" type="button" data-tt="live"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></button>
+          <span class="vgrp"><button class="ib" id="mic" type="button" data-tt="mic"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3z" fill="currentColor" stroke="none"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+          <button class="ib live" id="liveBtn" type="button" data-tt="live"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></svg></button></span>
           <button class="send" id="send" type="submit" aria-label="send">
             <svg class="ic-send" viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg>
             <svg class="ic-stop" viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="3"/></svg>
