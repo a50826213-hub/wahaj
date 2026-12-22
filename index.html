@@ -622,6 +622,8 @@ body.is-live-active #log .empty{display:none}
 .wahaj-sources-box .ws-more.open{grid-template-rows:1fr}
 .wahaj-sources-box .ws-inner{min-height:0;overflow:hidden}
 @media (prefers-reduced-motion:reduce){.wahaj-sources-box .ws-more{transition:none}}
+/* ---- v26: settings required fields (scoped to #set) ---- */
+#set input[aria-invalid="true"]{border-color:var(--err)}
 </style>
 </head>
 <body>
@@ -713,21 +715,20 @@ body.is-live-active #log .empty{display:none}
   <select id="prov">
     <option value="gemini">Google Gemini</option>
     <option value="openai">OpenAI</option>
-    <option value="anthropic">Anthropic Claude</option>
-    <option value="compat">OpenRouter / Groq / Custom</option>
+    <option value="anthropic">Claude (Anthropic)</option>
+    <option value="compat" data-t="p_compat"></option>
   </select>
-  <label for="key" data-t="key"></label>
+  <p class="hint" data-t="h_prov"></p>
+  <label for="key" id="keyLbl"></label>
   <input type="password" id="key" autocomplete="off" dir="ltr">
   <p class="hint" id="khint"></p>
   <div class="actions" style="margin-top:8px"><button class="chip sm" id="fetchM" type="button" data-t="fetch"></button></div>
   <p class="hint" id="mstat"></p>
   <div class="warn" data-t="keyw"></div>
-  <p class="hint" data-t="keynote"></p>
-  <div id="basewrap"><label for="base" data-t="base"></label><input type="url" id="base" dir="ltr" placeholder="https://openrouter.ai/api/v1"></div>
+    <div id="basewrap"><label for="base" data-t="base"></label><input type="url" id="base" dir="ltr" placeholder="https://openrouter.ai/api/v1"><p class="hint" data-t="h_base"></p></div>
   <label for="model" data-t="model"></label>
   <div class="cbx"><input type="text" id="model" dir="ltr" autocomplete="off"><button class="ib sm" id="mtog" type="button" aria-label="models">▾</button><div id="mlistbox" class="mlb" hidden></div></div>
   <p class="hint" id="capTxt"></p>
-  <details class="adv"><summary data-t="adv"></summary><label for="wurl" data-t="wurl"></label><input type="url" id="wurl" dir="ltr"><p class="hint" data-t="wurlh"></p></details>
   <div class="two">
     <div><label for="dialect" data-t="dialect"></label>
       <select id="dialect"><option value="std" data-t="dl_std"></option><option value="eg" data-t="dl_eg"></option><option value="sa" data-t="dl_sa"></option><option value="lv" data-t="dl_lv"></option><option value="ma" data-t="dl_ma"></option></select>
@@ -737,23 +738,25 @@ body.is-live-active #log .empty{display:none}
   </div>
   <label for="style" data-t="style"></label>
   <select id="style"><option value="direct" data-t="st_dir"></option><option value="lit" data-t="st_lit"></option></select>
+  <p class="hint" data-t="h_style"></p>
   <label for="sys" data-t="sys"></label>
   <textarea id="sys" rows="2"></textarea>
+  <p class="hint" data-t="h_sys"></p>
   <label for="eng" data-t="eng"></label>
   <select id="eng">
-        <option value="provider" data-t="eng_p"></option>
-        <option value="browser" data-t="eng_b"></option>
-        <option value="elevenlabs">ElevenLabs · صوت طبيعي من حسابك</option>
-        <option value="worker" data-t="eng_w"></option></select>
+    <option value="provider" data-t="eng_p"></option>
+    <option value="browser" data-t="eng_b"></option>
+    <option value="elevenlabs">ElevenLabs</option>
+  </select>
+  <p class="hint" id="enghint"></p>
+  <div id="elwrap" class="hidden"><label for="elkey" data-t="elkey"></label><input type="password" id="elkey" dir="ltr" autocomplete="off"><p class="hint" data-t="elhint"></p><div class="actions" style="margin-top:8px"><button class="chip sm" id="fetchV" type="button" data-t="fetchV"></button></div></div>
   <div class="two" style="grid-template-columns:1fr auto;align-items:end">
     <div><label for="voice" data-t="voice"></label><select id="voice"></select><p class="hint" id="refNote"></p></div>
     <button class="chip" id="test" type="button" data-t="test"></button>
   </div>
-  <p class="hint" id="enghint"></p>
-  <div id="elwrap" class="hidden"><label for="elkey" data-t="elkey"></label><input type="password" id="elkey" dir="ltr" autocomplete="off"><p class="hint" data-t="elhint"></p><div class="actions" style="margin-top:8px"><button class="chip sm" id="fetchV" type="button" data-t="fetchV"></button></div></div>
   <div class="two">
-    <div><label for="rate" data-t="rate"></label><input type="range" id="rate" min="0.7" max="1.5" step="0.05"></div>
-    <div><label for="temp" data-t="temp"></label><input type="range" id="temp" min="0" max="1" step="0.1"></div>
+    <div><label for="rate" data-t="rate"></label><input type="range" id="rate" min="0.7" max="1.5" step="0.05"><p class="hint" data-t="h_rate"></p></div>
+    <div><label for="temp" data-t="temp"></label><input type="range" id="temp" min="0" max="1" step="0.1"><p class="hint" data-t="h_temp"></p></div>
   </div>
   <div class="chk"><input type="checkbox" id="syncOn"><label for="syncOn" data-t="syncL"></label><button class="chip sm" id="syncNow" type="button" data-t="syncNow"></button></div>
   <div class="chk"><input type="checkbox" id="speak"><label for="speak" data-t="speak"></label></div>
@@ -761,8 +764,15 @@ body.is-live-active #log .empty{display:none}
   <div class="actions"><button class="chip sm" id="voiceReset" type="button" data-t="vReset"></button></div>
   <div class="chk"><input type="checkbox" id="webOn"><label for="webOn" data-t="webOn"></label></div>
   <p class="hint" data-t="webHint"></p>
-  <label for="tvKey">Web Search API Key (Tavily)</label>
+  <p class="hint" id="searchNote" hidden></p>
+  <div id="srchwrap">
+  <label for="searchProv" data-t="searchProv"></label>
+  <select id="searchProv"><option value="tavily" data-t="sp_tavily"></option></select>
+  <p class="hint" data-t="h_searchProv"></p>
+  <label for="tvKey" id="tvLbl"></label>
   <div class="cbx"><input type="password" id="tvKey" dir="ltr" autocomplete="off"><button class="ib sm" id="tvEye" type="button" aria-label="إظهار/إخفاء المفتاح" aria-pressed="false">👁</button></div>
+  <p class="hint" data-t="h_searchKey"></p>
+  </div>
   <p class="hint" data-t="notrans"></p>
   <p class="hint" id="saveMsg"></p>
   <div class="actions">
@@ -778,7 +788,7 @@ body.is-live-active #log .empty{display:none}
 const $=id=>document.getElementById(id);
 const form=$('form'),box=$('box'),log=$('log'),sendBtn=$('send');
 const L={
-ar:{new:'محادثة جديدة',style:'أسلوب الرد',st_dir:'مباشر وتقني بدون وعظ',st_lit:'أدبي ومثقف',vrec:'جارٍ التسجيل...',verr:'تعذّر الاستماع',vNoSpeech:'لم أسمع صوتًا.',vAborted:'توقّف الاستماع.',vDenied:'تم رفض إذن الميكروفون، اسمح به من إعدادات المتصفح.',vCapture:'تعذّر الوصول إلى الميكروفون.',vNet:'خدمة التعرف على الكلام غير متاحة الآن.',vLang:'لغة الصوت غير مدعومة في هذا المتصفح.',vNoRec:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',vEmpty:'التسجيل قصير جدًا أو فارغ.',vAudioNo:'المزوّد الحالي لا يقبل المقاطع الصوتية مباشرة. استخدم Gemini أو اكتب رسالتك.',vFail:'تعذّر إتمام الطلب.',vCancelled:'تم إلغاء التسجيل.',vRecording:'سجّل رسالتك ثم اضغط إرسال.',vNoSR:'التعرف على الكلام غير متاح هنا، سجّل رسالتك ثم اضغط إرسال.',vFallback:'التعرف على الكلام غير متاح الآن، سجّل رسالتك ثم اضغط إرسال.',vRetry:'إعادة المحاولة',notrans:'ملاحظة: إذا كانت ميزة «ترجمة الصفحات تلقائيًا» (Translate pages automatically) مفعّلة في إعدادات المتصفح نفسه، فأوقفها لهذا الموقع من المتصفح، لأن بعض المتصفحات تتجاهل وسوم الصفحة. تبديل اللغة (AR/EN) هنا يتم من قاموس التطبيق الداخلي فقط.',webOn:'البحث على الإنترنت',webHint:'مع Gemini يتم البحث عبر Tavily بمفتاحك وتظهر المصادر أسفل الرد (ومع Anthropic أداة بحثه). إن لم يتوفر البحث يصلك رد مباشر مع تنبيه قصير.',webNo:'البحث على الإنترنت غير متاح لهذا المزود، سيتم الرد بدون بحث.',srcs:'المصادر',timeout:'انتهت مهلة الاتصال، تحقق من الشبكة وأعد المحاولة.',idle:'انقطع البث دون رد من المزوّد.',retrying:'الخدمة مشغولة (HTTP {st})، إعادة المحاولة {n} بعد {s} ثانية...',retryAfter:'الخدمة مشغولة، جرّب بعد {s} ثانية.',retryBtn:'إعادة محاولة',plus:'إضافة وسائط',sheetH:'إظهار/إخفاء المحادثة',e429s:'البحث غير متاح حاليًا بسبب حد الاستخدام.',noSrcs:'البحث غير متاح (تحقق من مفتاح البحث)؛ هذا رد مباشر وقد يكون قديمًا.',liveOff:'البحث الحي غير متاح الآن. «متابعة بالرد المباشر» رد من ذاكرة النموذج وقد يكون قديمًا.',diagQuota:'التشخيص: الحصة أو حد الاستخدام عند المزوّد.',diagWorker:'السبب المرجّح: خدمة Worker الاحتياطية غير متاحة أو مشغولة.',diagWorkerNet:'السبب المرجّح: تعذّر الوصول إلى خدمة Worker الاحتياطية.',diagNet:'السبب المرجّح: الشبكة أو انتهاء المهلة.',diagKey:'السبب المرجّح: المفتاح أو صلاحياته أو الموديل.',diagModel:'السبب المرجّح: الموديل غير متاح أو الطلب غير صالح، جرّب موديلًا آخر أو أوقف البحث.',diagSrv:'السبب المرجّح: عطل مؤقت لدى المزوّد.',directBtn:'متابعة بالرد المباشر',liveMic:'الميكروفون يعمل الآن ضمن المحادثة المباشرة.',vRec:'تسجيل صوتي',vSend:'إرسال',vCancel:'إلغاء',voiceMsg:'استمع إلى المقطع الصوتي المرفق وردّ على ما قيل فيه.',scrNoMob:'غير مدعوم على الموبايل',longSpeak:'تطبيق الصوت على الردود الطويلة تلقائيًا (أكثر من 400 حرف)',vReset:'إعادة ضبط إعدادات الصوت للمزود',refNote:'الأسماء مرجعية من المزود وليست قائمة مجلوبة من endpoint عام.',fbWhy:'الصوت الخارجي غير متاح، استخدمنا صوت المتصفح. السبب:',engProv:'صوت',engKey:'نفس مفتاحك',engEleven:'ElevenLabs · صوت طبيعي من حسابك',provNoShort:'لا يوفّر صوتًا عبر الـ API',dialArOnly:'اللهجات للعربية فقط؛ اختر لغة عربية لتفعيلها',liveFramesOn:'يُرسل لقطات حية للموديل',liveNoVision:'تنبيه: الموديل الحالي لا يستقبل صورًا حية',info:'معلومات',infoT:'وهج · Wahaj',infoDesc:'وهج مساعد ذكاء اصطناعي عربي يعتمد على مفاتيحك الخاصة (BYOK) مباشرة مع مزوّديك، ويستخدم Cloudflare Worker (wahaj-worker) للوضع المجاني والصوت المتقدم عند تفعيلهما.',infoSite:'زيارة الموقع الرسمي',camBtn:'الكاميرا',scrBtn:'مشاركة الشاشة',snapBtn:'التقاط لقطة',camOn:'البث المرئي: الكاميرا',scrOn:'البث المرئي: مشاركة الشاشة',camFail:'تعذّر تشغيل الكاميرا (تأكد من الإذن)',scrFail:'تعذّر مشاركة الشاشة',noVision:'ابدأ الكاميرا أو مشاركة الشاشة أولًا',snapOk:'تمت إضافة اللقطة للرسالة القادمة',capsL:'قدرات الموديل',capT:'نص',capV:'رؤية',capI:'صور',capA:'صوت',imgModelNo:'الموديل المختار لا يدعم الصور',adv:'متقدم',keynote:'مفتاح الذكاء الاصطناعي على حسابك أنت، ويُحفظ في متصفحك فقط. الصوت الافتراضي من المتصفح حتى تربط خدمة صوت خارجية.',elkey:'مفتاح ElevenLabs (اختياري)',elhint:'بعد حفظ المفتاح اضغط «جلب الأصوات» لتظهر الأصوات الحقيقية من حسابك.',fetchV:'جلب الأصوات',pickFetch:'اضغط «جلب الأصوات» أولًا',noVoices:'لا توجد أصوات متاحة',needElKey:'أدخل مفتاح ElevenLabs أولًا',voicesOk:'تم جلب الأصوات',fetching:'جاري الجلب…',nomodels:'لم يُرجع المزود أي موديلات',keybad:'المفتاح غير صالح أو صلاحياته ناقصة',netfail:'تعذّر الاتصال بالمزوّد (الشبكة أو CORS)',imgBtn:'توليد صورة',imgNo:'توليد الصور متاح مع Gemini أو OpenAI بمفتاحك فقط',imgNone:'المزود ما رجعش صورة',prev:'معاينة',dl:'تحميل',syncL:'مزامنة لغة الصوت مع اللهجة',syncNow:'مزامنة الآن',ttsExt:'TTS خارجي',brFallback:'صوت المتصفح الاحتياطي',eng_w:'Worker · TTS متقدم (الصوت الافتراضي للسيرفر)',nomodel:'اجلب الموديلات ثم اختر موديلًا.',saved_idb:'✓ تم الحفظ على جهازك (IndexedDB)',saved_ls:'✓ تم الحفظ (التخزين البديل localStorage)',save_fail:'✗ فشل الحفظ: المتصفح منع التخزين، والمفاتيح لن تبقى بعد إغلاق الصفحة',tbl:'جدول',status:'الحالة الآن',st_rep:'الرد يجي من',st_last:'آخر رد',st_wk:'Worker',st_vc:'محرّك الصوت',st_lv:'آخر صوت',st_byok:'مفتاحك مباشرة (BYOK)',st_guest:'Worker · وضع مجاني',st_noreply:'غير متاح: أضف مفتاح أو Worker URL',st_nourl:'غير مضبوط',st_idle:'لم يُختبر بعد',st_checking:'جاري الاختبار…',st_wok:'جاهز ✓',st_wfail:'فشل الاختبار',st_ext:'TTS خارجي',st_browser:'صوت المتصفح',st_edgeNoTts:'Worker بدون TTS (سيستخدم المتصفح)',st_extUsed:'TTS خارجي',st_brUsed:'صوت المتصفح',st_none:'لم يُستخدم بعد',st_guestUsed:'Worker · وضع مجاني',st_byokUsed:'مفتاحك مباشرة',dropHere:'أفلت الملف هنا لقراءته',unsup:'نوع الملف ده مش مدعوم مع المزوّد الحالي',data:'إدارة البيانات',fetch:'جلب الموديلات',fetched:'تم جلب الموديلات',fetchfail:'تعذّر جلب القائمة (المفتاح أو CORS). اكتب اسم الموديل يدويًا.',needkey:'أدخل مفتاح API أولًا.',showchat:'إظهار الشات',hidechat:'إخفاء الشات',hello:'أهلًا بك في وهج',collapse:'طي أو فتح الشريط الجانبي',hist:'السجل والبحث',set:'الإعدادات',prov:'مزوّد الذكاء الاصطناعي',key:'مفتاح API (BYOK)',
+ar:{new:'محادثة جديدة',style:'أسلوب الرد',st_dir:'مباشر وتقني بدون وعظ',st_lit:'أدبي ومثقف',vrec:'جارٍ التسجيل...',verr:'تعذّر الاستماع',vNoSpeech:'لم أسمع صوتًا.',vAborted:'توقّف الاستماع.',vDenied:'تم رفض إذن الميكروفون، اسمح به من إعدادات المتصفح.',vCapture:'تعذّر الوصول إلى الميكروفون.',vNet:'خدمة التعرف على الكلام غير متاحة الآن.',vLang:'لغة الصوت غير مدعومة في هذا المتصفح.',vNoRec:'التسجيل الصوتي غير مدعوم في هذا المتصفح.',vEmpty:'التسجيل قصير جدًا أو فارغ.',vAudioNo:'المزوّد الحالي لا يقبل المقاطع الصوتية مباشرة. استخدم Gemini أو اكتب رسالتك.',vFail:'تعذّر إتمام الطلب.',vCancelled:'تم إلغاء التسجيل.',vRecording:'سجّل رسالتك ثم اضغط إرسال.',vNoSR:'التعرف على الكلام غير متاح هنا، سجّل رسالتك ثم اضغط إرسال.',vFallback:'التعرف على الكلام غير متاح الآن، سجّل رسالتك ثم اضغط إرسال.',vRetry:'إعادة المحاولة',notrans:'ملاحظة: إذا كانت ميزة «ترجمة الصفحات تلقائيًا» (Translate pages automatically) مفعّلة في إعدادات المتصفح نفسه، فأوقفها لهذا الموقع من المتصفح، لأن بعض المتصفحات تتجاهل وسوم الصفحة. تبديل اللغة (AR/EN) هنا يتم من قاموس التطبيق الداخلي فقط.',webOn:'البحث على الإنترنت',webHint:'مع Gemini يتم البحث عبر Tavily بمفتاحك وتظهر المصادر أسفل الرد (ومع Anthropic أداة بحثه). إن لم يتوفر البحث يصلك رد مباشر مع تنبيه قصير.',webNo:'البحث على الإنترنت غير متاح لهذا المزود، سيتم الرد بدون بحث.',srcs:'المصادر',timeout:'انتهت مهلة الاتصال، تحقق من الشبكة وأعد المحاولة.',idle:'انقطع البث دون رد من المزوّد.',retrying:'الخدمة مشغولة (HTTP {st})، إعادة المحاولة {n} بعد {s} ثانية...',retryAfter:'الخدمة مشغولة، جرّب بعد {s} ثانية.',retryBtn:'إعادة محاولة',plus:'إضافة وسائط',sheetH:'إظهار/إخفاء المحادثة',e429s:'البحث غير متاح حاليًا بسبب حد الاستخدام.',noSrcs:'البحث غير متاح (تحقق من مفتاح البحث)؛ هذا رد مباشر وقد يكون قديمًا.',liveOff:'البحث الحي غير متاح الآن. «متابعة بالرد المباشر» رد من ذاكرة النموذج وقد يكون قديمًا.',diagQuota:'التشخيص: الحصة أو حد الاستخدام عند المزوّد.',diagWorker:'السبب المرجّح: خدمة Worker الاحتياطية غير متاحة أو مشغولة.',diagWorkerNet:'السبب المرجّح: تعذّر الوصول إلى خدمة Worker الاحتياطية.',diagNet:'السبب المرجّح: الشبكة أو انتهاء المهلة.',diagKey:'السبب المرجّح: المفتاح أو صلاحياته أو الموديل.',diagModel:'السبب المرجّح: الموديل غير متاح أو الطلب غير صالح، جرّب موديلًا آخر أو أوقف البحث.',diagSrv:'السبب المرجّح: عطل مؤقت لدى المزوّد.',directBtn:'متابعة بالرد المباشر',liveMic:'الميكروفون يعمل الآن ضمن المحادثة المباشرة.',vRec:'تسجيل صوتي',vSend:'إرسال',vCancel:'إلغاء',voiceMsg:'استمع إلى المقطع الصوتي المرفق وردّ على ما قيل فيه.',scrNoMob:'غير مدعوم على الموبايل',longSpeak:'تطبيق الصوت على الردود الطويلة تلقائيًا (أكثر من 400 حرف)',vReset:'إعادة ضبط إعدادات الصوت للمزود',refNote:'الأسماء مرجعية من المزود وليست قائمة مجلوبة من endpoint عام.',fbWhy:'الصوت الخارجي غير متاح، استخدمنا صوت المتصفح. السبب:',engProv:'صوت',engKey:'نفس مفتاحك',engEleven:'ElevenLabs · صوت طبيعي من حسابك',provNoShort:'لا يوفّر صوتًا عبر الـ API',dialArOnly:'اللهجات للعربية فقط؛ اختر لغة عربية لتفعيلها',liveFramesOn:'يُرسل لقطات حية للموديل',liveNoVision:'تنبيه: الموديل الحالي لا يستقبل صورًا حية',info:'معلومات',infoT:'وهج · Wahaj',infoDesc:'وهج مساعد ذكاء اصطناعي عربي يعتمد على مفاتيحك الخاصة (BYOK) مباشرة مع مزوّديك، ويستخدم Cloudflare Worker (wahaj-worker) للوضع المجاني والصوت المتقدم عند تفعيلهما.',infoSite:'زيارة الموقع الرسمي',camBtn:'الكاميرا',scrBtn:'مشاركة الشاشة',snapBtn:'التقاط لقطة',camOn:'البث المرئي: الكاميرا',scrOn:'البث المرئي: مشاركة الشاشة',camFail:'تعذّر تشغيل الكاميرا (تأكد من الإذن)',scrFail:'تعذّر مشاركة الشاشة',noVision:'ابدأ الكاميرا أو مشاركة الشاشة أولًا',snapOk:'تمت إضافة اللقطة للرسالة القادمة',capsL:'قدرات الموديل',capT:'نص',capV:'رؤية',capI:'صور',capA:'صوت',imgModelNo:'الموديل المختار لا يدعم الصور',adv:'متقدم',keynote:'مفتاح الذكاء الاصطناعي على حسابك أنت، ويُحفظ في متصفحك فقط. الصوت الافتراضي من المتصفح حتى تربط خدمة صوت خارجية.',elkey:'مفتاح ElevenLabs (اختياري)',elhint:'بعد حفظ المفتاح اضغط «جلب الأصوات» لتظهر الأصوات الحقيقية من حسابك.',fetchV:'جلب الأصوات',pickFetch:'اضغط «جلب الأصوات» أولًا',noVoices:'لا توجد أصوات متاحة',needElKey:'أدخل مفتاح ElevenLabs أولًا',voicesOk:'تم جلب الأصوات',fetching:'جاري الجلب…',nomodels:'لم يُرجع المزود أي موديلات',keybad:'المفتاح غير صالح أو صلاحياته ناقصة',netfail:'تعذّر الاتصال بالمزوّد (الشبكة أو CORS)',imgBtn:'توليد صورة',imgNo:'توليد الصور متاح مع Gemini أو OpenAI بمفتاحك فقط',imgNone:'المزود ما رجعش صورة',prev:'معاينة',dl:'تحميل',syncL:'مزامنة لغة الصوت مع اللهجة',syncNow:'مزامنة الآن',ttsExt:'TTS خارجي',brFallback:'صوت المتصفح الاحتياطي',eng_w:'Worker · TTS متقدم (الصوت الافتراضي للسيرفر)',nomodel:'اجلب الموديلات ثم اختر موديلًا.',saved_idb:'✓ تم الحفظ على جهازك (IndexedDB)',saved_ls:'✓ تم الحفظ (التخزين البديل localStorage)',save_fail:'✗ فشل الحفظ: المتصفح منع التخزين، والمفاتيح لن تبقى بعد إغلاق الصفحة',tbl:'جدول',status:'الحالة الآن',st_rep:'مصدر الردود الحالي',st_last:'مصدر آخر رد فعلي',st_wk:'Worker',st_vc:'الصوت المختار',st_lv:'آخر صوت مُشغَّل',st_byok:'مفتاحك مباشرة (BYOK)',st_guest:'Worker · وضع مجاني',st_noreply:'غير متاح: أضف مفتاح أو Worker URL',st_nourl:'غير مضبوط',st_idle:'لم يُختبر بعد',st_checking:'جاري الاختبار…',st_wok:'جاهز ✓',st_wfail:'فشل الاختبار',st_ext:'TTS خارجي',st_browser:'صوت المتصفح',st_edgeNoTts:'Worker بدون TTS (سيستخدم المتصفح)',st_extUsed:'TTS خارجي',st_brUsed:'صوت المتصفح',st_none:'لم يُستخدم بعد',st_guestUsed:'Worker · وضع مجاني',st_byokUsed:'مفتاحك مباشرة',dropHere:'أفلت الملف هنا لقراءته',unsup:'نوع الملف ده مش مدعوم مع المزوّد الحالي',data:'إدارة البيانات',fetch:'جلب الموديلات',fetched:'تم جلب الموديلات',fetchfail:'تعذّر جلب القائمة (المفتاح أو CORS). اكتب اسم الموديل يدويًا.',needkey:'أدخل مفتاح API أولًا.',showchat:'إظهار الشات',hidechat:'إخفاء الشات',hello:'أهلًا بك في وهج',collapse:'طي أو فتح الشريط الجانبي',hist:'السجل والبحث',set:'الإعدادات',prov:'مزوّد الذكاء الاصطناعي',key:'مفتاح API (BYOK)',
  keyw:'مفاتيحك تُحفظ داخل متصفحك فقط (IndexedDB) ولا تُرسل إلا لمزوّدها. لا تحطها في الكود أو على جهاز مشترك.',
  keyhint:{gemini:'من aistudio.google.com/apikey',openai:'من platform.openai.com/api-keys',anthropic:'من console.anthropic.com',compat:'مفتاح الخدمة اللي اخترتها'},
  base:'Base URL (OpenAI-compatible)',wurl:'Worker URL',wurlh:'اختياري: رابط Cloudflare Worker بعد ما تنشره. بيستخدم للصوت الطبيعي (Edge) أو الاستخدام بدون مفتاح. سيبه فاضي لو مش محتاجه.',
@@ -803,7 +813,7 @@ ar:{new:'محادثة جديدة',style:'أسلوب الرد',st_dir:'مباشر
  fileh:'الملف مفتوح من جهازك، فالمتصفح يسأل عن الميكروفون كل مرة. ارفعه على https ليحفظ اختيارك.',
  lv:'مباشر',ll:'EN',
  enghint:{browser:'مجاني. في Edge جرّب أصوات Natural، أو أضف أصوات من إعدادات ويندوز.',edge:'صوت طبيعي عبر Worker URL. يتطلب إدخال الرابط.',gemini:'صوت طبيعي عبر مفتاح Gemini (يُحسب على استهلاكك).',openai:'صوت طبيعي عبر مفتاح OpenAI (مدفوع).'}},
-en:{new:'New chat',style:'Reply style',st_dir:'Direct & technical, no preaching',st_lit:'Literary & cultured',vrec:'Recording...',verr:'Could not listen',vNoSpeech:'No speech detected.',vAborted:'Listening stopped.',vDenied:'Microphone permission was denied. Allow it in the browser settings.',vCapture:'Could not access the microphone.',vNet:'Speech recognition is unavailable right now.',vLang:'This voice language is not supported in this browser.',vNoRec:'Audio recording is not supported in this browser.',vEmpty:'The recording is too short or empty.',vAudioNo:'The current provider does not accept audio clips directly. Use Gemini or type your message.',vFail:'Could not complete the request.',vCancelled:'Recording cancelled.',vRecording:'Record your message, then tap Send.',vNoSR:'Speech recognition is unavailable here. Record your message, then tap Send.',vFallback:'Speech recognition is unavailable right now. Record your message, then tap Send.',vRetry:'Try again',notrans:'Note: if "Translate pages automatically" is enabled in the browser settings themselves, turn it off for this site there, because some browsers ignore page-level tags. The AR/EN switch here only uses the app\'s internal dictionary.',webOn:'Web search',webHint:'With Gemini, searches via Tavily using your key and lists sources under the reply (Anthropic uses its own search). If search is unavailable you get a direct reply with a short note.',webNo:'Web search is not available for this provider; replying without search.',srcs:'Sources',timeout:'The provider connection timed out. Check your network or try again.',idle:'The stream stopped without a reply from the provider.',retrying:'Service busy (HTTP {st}). Retry {n} in {s}s...',retryAfter:'Service busy, try again in {s}s.',retryBtn:'Try again',plus:'Add media',sheetH:'Show/hide chat',e429s:'Search is unavailable right now due to the usage limit.',noSrcs:'Search unavailable (check the search key); this is a direct reply and may be outdated.',liveOff:'Live search is unavailable. "Continue with direct reply" gives an answer from the model\'s memory, which may be outdated.',diagQuota:'Diagnosis: provider quota or rate limit.',diagWorker:'Diagnosis: the fallback Worker is unavailable or busy (no-key mode).',diagWorkerNet:'Diagnosis: could not reach the fallback Worker (network or timeout).',diagNet:'Diagnosis: network problem or timeout.',diagKey:'Diagnosis: key or permissions, check the key and model.',diagModel:'Diagnosis: model unavailable or invalid request, try another model or turn search off.',diagSrv:'Diagnosis: provider server error.',directBtn:'Continue with direct reply',liveMic:'The microphone is already in use by the live conversation.',vRec:'Record audio',vSend:'Send',vCancel:'Cancel',voiceMsg:'Listen to the attached audio clip and reply to what was said.',scrNoMob:'Not supported on mobile',longSpeak:'Auto-speak long replies (over 400 characters)',vReset:'Reset voice settings for this provider',refNote:'Names are references from the provider, not a list fetched from a public endpoint.',fbWhy:'External voice unavailable, using browser voice. Reason:',engProv:'Voice',engKey:'same key',engEleven:'ElevenLabs · natural voice from your account',provNoShort:'no speech API',dialArOnly:'Dialects apply to Arabic only; pick an Arabic language to enable them',liveFramesOn:'Sending live frames to the model',liveNoVision:'Warning: the selected model does not accept live images',info:'About',infoT:'Wahaj · وهج',infoDesc:'Wahaj is an Arabic AI assistant that connects directly to your own keys (BYOK), and uses the wahaj-worker Cloudflare Worker for free mode and advanced voice when enabled.',infoSite:'Visit the official site',camBtn:'Camera',scrBtn:'Share screen',snapBtn:'Capture frame',camOn:'Live vision: camera',scrOn:'Live vision: screen',camFail:'Could not start the camera (check permission)',scrFail:'Could not share the screen',noVision:'Start the camera or screen share first',snapOk:'Frame added to your next message',capsL:'Model capabilities',capT:'Text',capV:'Vision',capI:'Images',capA:'Audio',imgModelNo:'Selected model has no image output',adv:'Advanced',keynote:'The AI key is on your account and stays in this browser only. Browser voice is the default until you connect an external voice service.',elkey:'ElevenLabs key (optional)',elhint:'After saving the key, tap Fetch voices to load the real voices from your account.',fetchV:'Fetch voices',pickFetch:'Tap Fetch voices first',noVoices:'No voices available',needElKey:'Enter an ElevenLabs key first',voicesOk:'Voices loaded',fetching:'Fetching…',nomodels:'The provider returned no models',keybad:'Key is invalid or lacks permissions',netfail:'Could not connect (CORS or network)',imgBtn:'Generate image',imgNo:'Image generation works with Gemini or OpenAI using your own key',imgNone:'The provider returned no image',prev:'Preview',dl:'Download',syncL:'Sync voice language with dialect',syncNow:'Sync now',ttsExt:'External TTS',brFallback:'Browser voice (fallback)',eng_w:'Worker · advanced TTS (server default voice)',nomodel:'Fetch models and pick one',saved_idb:'✓ Saved on this device (IndexedDB)',saved_ls:'✓ Saved (localStorage fallback)',save_fail:'✗ Save failed: the browser blocked storage; keys will not persist after closing the page',tbl:'Table',status:'Current status',st_rep:'Replies come from',st_last:'Last reply',st_wk:'Worker',st_vc:'Voice engine',st_lv:'Last voice',st_byok:'Your key directly (BYOK)',st_guest:'Worker · Guest mode',st_noreply:'Unavailable: add a key or a Worker URL',st_nourl:'Not set',st_idle:'Not tested yet',st_checking:'Checking…',st_wok:'Ready ✓',st_wfail:'Check failed',st_ext:'External TTS',st_browser:'Browser voice',st_edgeNoTts:'Worker without TTS (browser voice used)',st_extUsed:'External TTS',st_brUsed:'Browser voice',st_none:'Not used yet',st_guestUsed:'Worker · Guest mode',st_byokUsed:'Your key directly',dropHere:'Drop the file here to read it',unsup:'This file type is not supported by the current provider',data:'Data',fetch:'Fetch models',fetched:'Models fetched',fetchfail:'Could not fetch the list (key or CORS). Type the model name manually.',needkey:'Enter an API key first.',showchat:'Show chat',hidechat:'Hide chat',hello:'Welcome to Wahaj',collapse:'Collapse or expand sidebar',hist:'History & search',set:'Settings',prov:'AI provider',key:'API key (BYOK)',
+en:{new:'New chat',style:'Reply style',st_dir:'Direct & technical, no preaching',st_lit:'Literary & cultured',vrec:'Recording...',verr:'Could not listen',vNoSpeech:'No speech detected.',vAborted:'Listening stopped.',vDenied:'Microphone permission was denied. Allow it in the browser settings.',vCapture:'Could not access the microphone.',vNet:'Speech recognition is unavailable right now.',vLang:'This voice language is not supported in this browser.',vNoRec:'Audio recording is not supported in this browser.',vEmpty:'The recording is too short or empty.',vAudioNo:'The current provider does not accept audio clips directly. Use Gemini or type your message.',vFail:'Could not complete the request.',vCancelled:'Recording cancelled.',vRecording:'Record your message, then tap Send.',vNoSR:'Speech recognition is unavailable here. Record your message, then tap Send.',vFallback:'Speech recognition is unavailable right now. Record your message, then tap Send.',vRetry:'Try again',notrans:'Note: if "Translate pages automatically" is enabled in the browser settings themselves, turn it off for this site there, because some browsers ignore page-level tags. The AR/EN switch here only uses the app\'s internal dictionary.',webOn:'Web search',webHint:'With Gemini, searches via Tavily using your key and lists sources under the reply (Anthropic uses its own search). If search is unavailable you get a direct reply with a short note.',webNo:'Web search is not available for this provider; replying without search.',srcs:'Sources',timeout:'The provider connection timed out. Check your network or try again.',idle:'The stream stopped without a reply from the provider.',retrying:'Service busy (HTTP {st}). Retry {n} in {s}s...',retryAfter:'Service busy, try again in {s}s.',retryBtn:'Try again',plus:'Add media',sheetH:'Show/hide chat',e429s:'Search is unavailable right now due to the usage limit.',noSrcs:'Search unavailable (check the search key); this is a direct reply and may be outdated.',liveOff:'Live search is unavailable. "Continue with direct reply" gives an answer from the model\'s memory, which may be outdated.',diagQuota:'Diagnosis: provider quota or rate limit.',diagWorker:'Diagnosis: the fallback Worker is unavailable or busy (no-key mode).',diagWorkerNet:'Diagnosis: could not reach the fallback Worker (network or timeout).',diagNet:'Diagnosis: network problem or timeout.',diagKey:'Diagnosis: key or permissions, check the key and model.',diagModel:'Diagnosis: model unavailable or invalid request, try another model or turn search off.',diagSrv:'Diagnosis: provider server error.',directBtn:'Continue with direct reply',liveMic:'The microphone is already in use by the live conversation.',vRec:'Record audio',vSend:'Send',vCancel:'Cancel',voiceMsg:'Listen to the attached audio clip and reply to what was said.',scrNoMob:'Not supported on mobile',longSpeak:'Auto-speak long replies (over 400 characters)',vReset:'Reset voice settings for this provider',refNote:'Names are references from the provider, not a list fetched from a public endpoint.',fbWhy:'External voice unavailable, using browser voice. Reason:',engProv:'Voice',engKey:'same key',engEleven:'ElevenLabs · natural voice from your account',provNoShort:'no speech API',dialArOnly:'Dialects apply to Arabic only; pick an Arabic language to enable them',liveFramesOn:'Sending live frames to the model',liveNoVision:'Warning: the selected model does not accept live images',info:'About',infoT:'Wahaj · وهج',infoDesc:'Wahaj is an Arabic AI assistant that connects directly to your own keys (BYOK), and uses the wahaj-worker Cloudflare Worker for free mode and advanced voice when enabled.',infoSite:'Visit the official site',camBtn:'Camera',scrBtn:'Share screen',snapBtn:'Capture frame',camOn:'Live vision: camera',scrOn:'Live vision: screen',camFail:'Could not start the camera (check permission)',scrFail:'Could not share the screen',noVision:'Start the camera or screen share first',snapOk:'Frame added to your next message',capsL:'Model capabilities',capT:'Text',capV:'Vision',capI:'Images',capA:'Audio',imgModelNo:'Selected model has no image output',adv:'Advanced',keynote:'The AI key is on your account and stays in this browser only. Browser voice is the default until you connect an external voice service.',elkey:'ElevenLabs key (optional)',elhint:'After saving the key, tap Fetch voices to load the real voices from your account.',fetchV:'Fetch voices',pickFetch:'Tap Fetch voices first',noVoices:'No voices available',needElKey:'Enter an ElevenLabs key first',voicesOk:'Voices loaded',fetching:'Fetching…',nomodels:'The provider returned no models',keybad:'Key is invalid or lacks permissions',netfail:'Could not connect (CORS or network)',imgBtn:'Generate image',imgNo:'Image generation works with Gemini or OpenAI using your own key',imgNone:'The provider returned no image',prev:'Preview',dl:'Download',syncL:'Sync voice language with dialect',syncNow:'Sync now',ttsExt:'External TTS',brFallback:'Browser voice (fallback)',eng_w:'Worker · advanced TTS (server default voice)',nomodel:'Fetch models and pick one',saved_idb:'✓ Saved on this device (IndexedDB)',saved_ls:'✓ Saved (localStorage fallback)',save_fail:'✗ Save failed: the browser blocked storage; keys will not persist after closing the page',tbl:'Table',status:'Current status',st_rep:'Current reply source',st_last:'Source of last reply',st_wk:'Worker',st_vc:'Selected voice',st_lv:'Last voice played',st_byok:'Your key directly (BYOK)',st_guest:'Worker · Guest mode',st_noreply:'Unavailable: add a key or a Worker URL',st_nourl:'Not set',st_idle:'Not tested yet',st_checking:'Checking…',st_wok:'Ready ✓',st_wfail:'Check failed',st_ext:'External TTS',st_browser:'Browser voice',st_edgeNoTts:'Worker without TTS (browser voice used)',st_extUsed:'External TTS',st_brUsed:'Browser voice',st_none:'Not used yet',st_guestUsed:'Worker · Guest mode',st_byokUsed:'Your key directly',dropHere:'Drop the file here to read it',unsup:'This file type is not supported by the current provider',data:'Data',fetch:'Fetch models',fetched:'Models fetched',fetchfail:'Could not fetch the list (key or CORS). Type the model name manually.',needkey:'Enter an API key first.',showchat:'Show chat',hidechat:'Hide chat',hello:'Welcome to Wahaj',collapse:'Collapse or expand sidebar',hist:'History & search',set:'Settings',prov:'AI provider',key:'API key (BYOK)',
  keyw:'Your keys stay in this browser only (IndexedDB) and are sent only to their provider. Never hard-code them or use a shared device.',
  keyhint:{gemini:'Get one at aistudio.google.com/apikey',openai:'Get one at platform.openai.com/api-keys',anthropic:'Get one at console.anthropic.com',compat:'Key for the service you chose'},
  base:'Base URL (OpenAI-compatible)',wurl:'Worker URL',wurlh:'Optional: your Cloudflare Worker URL after you deploy it. Used for natural Edge voice or keyless use. Leave empty if not needed.',
@@ -844,12 +854,17 @@ let mstream=null,audCtx=null,raf=0;
 let lastReply={src:'',label:''},lastVoice=null,wh={state:'idle',features:null,at:0,err:''};
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 const T=k=>{const v=L[cfg.ui][k];return v===undefined?L.ar[k]:v};
+Object.assign(L.ar,{"eng": "مزوّد الصوت", "elkey": "مفتاح API للصوت (اختياري)", "engEleven": "ElevenLabs", "engCustom": "مخصص (متوافق مع OpenAI)", "ttsUrl": "رابط خدمة الصوت", "ttsModel": "نموذج الصوت", "ttsVoice": "اسم الصوت", "searchProv": "مزوّد البحث", "sp_tavily": "Tavily (الافتراضي)", "searchKey": "مفتاح API للبحث (اختياري)", "h_prov": "الخدمة التي تولّد الردود.", "h_base": "رابط API المتوافق مع OpenAI.", "h_style": "يحدد نبرة الردود.", "h_sys": "تُضاف إلى كل محادثة — اختياري", "h_ttsUrl": "الرابط الأساسي، ويُضاف إليه ‎/audio/speech.", "h_ttsKey": "من حسابك لدى خدمة الصوت المخصصة.", "h_ttsModel": "اتركه فارغًا لاستخدام tts-1.", "h_ttsVoice": "كما تسميه الخدمة، والافتراضي alloy.", "h_rate": "سرعة نطق الردود.", "h_temp": "قيمة أعلى تعني تنوعًا أكبر.", "h_searchProv": "يعمل مع Gemini.", "h_searchKey": "مفتاح Tavily من tavily.com.", "elhint": "مفتاح ElevenLabs؛ بعده اضغط «جلب الأصوات».", "webHint": "يعرض مصادر البحث أسفل الرد.", "wurlh": "رابط Cloudflare Worker (اختياري).", "refNote": "أسماء مرجعية من المزوّد.", "provYes": "صوت المزوّد الافتراضي بنفس مفتاحك.", "provNo": "لا يوفّر هذا المزوّد صوتًا؛ اختر مزوّدًا آخر.", "notrans": "أوقف ترجمة المتصفح التلقائية لهذا الموقع."});
+Object.assign(L.en,{"eng": "Voice provider", "elkey": "Voice API key (optional)", "engEleven": "ElevenLabs", "engCustom": "Custom (OpenAI-compatible)", "ttsUrl": "Voice service URL", "ttsModel": "Voice model", "ttsVoice": "Voice name", "searchProv": "Search provider", "sp_tavily": "Tavily (default)", "searchKey": "Search API key (optional)", "h_prov": "The service that writes replies.", "h_base": "OpenAI-compatible API URL.", "h_style": "Sets the tone of replies.", "h_sys": "Added to every chat — optional", "h_ttsUrl": "Base URL; /audio/speech is appended.", "h_ttsKey": "From your custom voice service.", "h_ttsModel": "Leave empty to use tts-1.", "h_ttsVoice": "As named by the service; default alloy.", "h_rate": "How fast replies are read.", "h_temp": "Higher means more varied.", "h_searchProv": "Works with Gemini.", "h_searchKey": "Your Tavily key from tavily.com.", "elhint": "ElevenLabs key; then tap Fetch voices.", "webHint": "Shows search sources under the reply.", "wurlh": "Your Cloudflare Worker URL (optional).", "refNote": "Reference names from the provider.", "provYes": "Provider default voice with your key.", "provNo": "This provider has no voice; choose another.", "notrans": "Turn off browser auto-translate for this site."});
+/* v26 strings */
+Object.assign(L.ar,{"elkey": "\u200Fمفتاح \u2068API\u2069 لـ \u2068ElevenLabs\u2069 (مطلوب)", "elhint": "من elevenlabs.io، وبعد إدخاله اضغط «جلب الأصوات».", "searchKey": "\u200Fمفتاح \u2068API\u2069 للبحث (مطلوب عند تفعيل البحث)", "h_searchKey": "مفتاح خدمة البحث، مثل Tavily من tavily.com.", "keyFor": "\u200Fمفتاح \u2068API\u2069 لـ \u2068{p}\u2069", "p_compat": "خدمة متوافقة مع OpenAI (OpenRouter / Groq)", "reqd": "مطلوب", "sn_claude": "Claude يستخدم بحثه المدمج، فلا يلزم مفتاح بحث.", "sn_none": "البحث على الإنترنت غير متاح مع هذا المزوّد.", "keyw": "تُحفظ مفاتيحك في متصفحك وتُرسل لمزوّدها فقط، فتجنّب الأجهزة المشتركة.", "nokey": "أضف مفتاح API من الإعدادات.", "st_wk": "الوضع المجاني", "st_guest": "الوضع المجاني", "st_guestUsed": "الوضع المجاني", "st_noreply": "غير متاح: أضف مفتاح API", "st_nourl": "غير متاح", "diagWorker": "السبب المرجّح: خدمة الوضع المجاني غير متاحة أو مشغولة.", "diagWorkerNet": "السبب المرجّح: تعذّر الوصول إلى خدمة الوضع المجاني.", "infoDesc": "وهج مساعد ذكاء اصطناعي عربي يعمل بمفاتيحك الخاصة (BYOK) مباشرة مع مزوّديك، وفي الوضع المجاني تمر رسائلك عبر خادم خاص بالتطبيق."});
+Object.assign(L.en,{"elkey": "ElevenLabs API key (required)", "elhint": "From elevenlabs.io; enter it, then tap Fetch voices.", "searchKey": "Search API key (required when search is on)", "h_searchKey": "Your search service key, e.g. Tavily from tavily.com.", "keyFor": "{p} API key", "p_compat": "OpenAI-compatible (OpenRouter / Groq)", "reqd": "required", "sn_claude": "Claude uses its built-in search; no search key needed.", "sn_none": "Web search is not available with this provider.", "keyw": "Keys stay in this browser and go only to their provider; avoid shared devices.", "nokey": "Add an API key in Settings.", "st_wk": "Free mode", "st_guest": "Free mode", "st_guestUsed": "Free mode", "st_noreply": "Unavailable: add an API key", "st_nourl": "Unavailable", "diagWorker": "Diagnosis: the free-mode service is unavailable or busy.", "diagWorkerNet": "Diagnosis: could not reach the free-mode service.", "infoDesc": "Wahaj is an Arabic AI assistant that works with your own keys (BYOK) directly with your providers; in free mode your messages pass through the app's own server."});
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const scrollEnd=()=>{log.scrollTop=log.scrollHeight};
 const canGuest=()=>!!workerBase()&&!!(wh.features&&wh.features.guest);
 function workerBase(){
-  const raw=(cfg.workerUrl||'').trim().replace(/\/+$/,'');
+  const raw=(cfg.workerUrl||WORKER_DEFAULT).trim().replace(/\/+$/,'');
   if(!raw)return '';
   try{const u=new URL(raw);const local=u.protocol==='http:'&&/^(localhost|127\.0\.0\.1)$/.test(u.hostname);
     if(u.protocol!=='https:'&&!local)return '';
@@ -1333,13 +1348,13 @@ $('impf').onchange=async()=>{
   try{
     const d=JSON.parse(await f.text());if(!Array.isArray(d.chats))throw new Error();
     for(const c of d.chats){if(c&&c.id&&Array.isArray(c.msgs)){await chatPut(c);chats=chats.filter(x=>x.id!==c.id);chats.push(c)}}
-    if(d.settings&&typeof d.settings==='object'){const keep=cfg.keys;cfg=Object.assign(JSON.parse(JSON.stringify(DEF)),d.settings,{keys:keep});await saveCfg()}
+    if(d.settings&&typeof d.settings==='object'){const keep=cfg.keys;cfg=Object.assign(JSON.parse(JSON.stringify(DEF)),d.settings,{keys:keep,workerUrl:cfg.workerUrl});if(!['provider','browser','elevenlabs'].includes(cfg.eng))cfg.eng='browser';await saveCfg()}
     sortChats();renderHist();applyUI();flash(T('imported'));
   }catch(e){flash(T('badfile'))}
 };
 
 /* ---------- settings ---------- */
-const ENH={ar:{browser:'صوت المتصفح الاحتياطي، مجاني وموجود على جهازك. في Edge جرّب الأصوات Natural.',elevenlabs:'صوت طبيعي من حسابك في ElevenLabs. الأصوات بتتجلب من حسابك.',openai:'صوت طبيعي عبر مفتاح OpenAI (مدفوع بالاستهلاك).',gemini:'صوت طبيعي عبر مفتاح Gemini (يُحسب على استهلاكك).',worker:'صوت متقدم عبر Worker. لو مش متاح، بيرجع لصوت المتصفح.'},en:{browser:'Browser voice fallback: free and on your device. In Edge try the Natural voices.',elevenlabs:'Natural voice from your ElevenLabs account. Voices are fetched from your account.',openai:'Natural voice via your OpenAI key (pay per use).',gemini:'Natural voice via your Gemini key (counts toward usage).',worker:'Advanced voice via Worker. If unavailable, falls back to browser voice.'}};
+const ENH={ar:{browser:'مجاني ويعمل بأصوات جهازك.',elevenlabs:'صوت طبيعي من حسابك في ElevenLabs.'},en:{browser:'Free, using the voices on your device.',elevenlabs:'Natural voice from your ElevenLabs account.'}};
 function voiceList(e){
   if(e==='browser')return vlist($('vlang').value).map(v=>({id:v.name,name:v.name}));
   if(e==='elevenlabs')return (cfg.voiceCache&&cfg.voiceCache.elevenlabs)||[];
@@ -1372,7 +1387,7 @@ function readVoice(){
 function fillSettingsStatic(){
   const p=cfg.prov;$('prov').value=p;$('key').value=cfg.keys[p]||'';$('model').value=cfg.models[p]||'';
   fillModelList(p);$('khint').textContent=T('keyhint')[p];
-  $('basewrap').classList.toggle('hidden',p!=='compat');$('base').value=cfg.base;$('wurl').value=cfg.workerUrl;
+  $('basewrap').classList.toggle('hidden',p!=='compat');$('base').value=cfg.base;
 }
 function fillSettings(){
   fillSettingsStatic();$('dialect').value=cfg.dialect;$('syncOn').checked=cfg.syncLang!==false;$('elkey').value=cfg.keys.elevenlabs||'';$('sys').value=cfg.sys;$('vlang').value=cfg.vlang;$('eng').value=cfg.eng;
@@ -1393,7 +1408,7 @@ $('save').onclick=async()=>{
   cfg.prov=$('prov').value;cfg.keys[cfg.prov]=$('key').value.trim();cfg.models[cfg.prov]=$('model').value.trim();
   if(cfg.prov==='gemini'&&cfg.keys.gemini&&!cfg.models.gemini)cfg.models.gemini=GEM_DEFAULT;
   if(busy&&(_op!==cfg.prov||_om!==(cfg.models[cfg.prov]||'')))abortInflight('model');
-  cfg.base=$('base').value.trim();cfg.workerUrl=$('wurl').value.trim().replace(/\/+$/,'');cfg.dialect=$('dialect').value;cfg.syncLang=$('syncOn').checked;cfg.keys.elevenlabs=$('elkey').value.trim();cfg.keys.tavily=$('tvKey').value.trim();cfg.sys=$('sys').value.trim();
+  cfg.base=$('base').value.trim();cfg.dialect=$('dialect').value;cfg.syncLang=$('syncOn').checked;cfg.keys.elevenlabs=$('elkey').value.trim();cfg.keys.tavily=$('tvKey').value.trim();cfg.sys=$('sys').value.trim();
   cfg.temp=+$('temp').value;cfg.style=$('style').value==='lit'?'lit':'direct';cfg.speak=$('speak').checked;cfg.web=$('webOn').checked;cfg.autoLong=$('longSpeak').checked;readVoice();
   const res=await saveCfg();
   if(res.idb||res.ls){$('set').close();applyUI();checkWorker(true)}
@@ -1432,6 +1447,14 @@ async function cloudBlob(t){
     const r=await fetch('https://api.elevenlabs.io/v1/text-to-speech/'+encodeURIComponent(voice),{method:'POST',headers:{'xi-api-key':key,'Content-Type':'application/json',Accept:'audio/mpeg'},body:JSON.stringify({text:t,model_id:'eleven_multilingual_v2'})});
     if(!r.ok)throw fail(r.status===401||r.status===403?'elevenlabs_key_invalid':'elevenlabs_'+r.status);
     return r.blob();
+  }
+  if(e==='custom'){
+    let url=(cfg.ttsUrl||'').trim().replace(/\/+$/,'');
+    if(!/^https:\/\/|^http:\/\/(localhost|127\.0\.0\.1)[:\/]/i.test(url))throw fail('custom_url_missing');
+    if(!/\/audio\/speech$/.test(url))url+='/audio/speech';
+    const h={'Content-Type':'application/json'},key=(cfg.keys.customtts||'').trim();if(key)h.Authorization='Bearer '+key;
+    const r=await fetch(url,{method:'POST',headers:h,body:JSON.stringify({model:cfg.ttsModel||'tts-1',voice:cfg.cvoice.custom||'alloy',input:t})});
+    if(!r.ok)throw fail('custom_'+r.status);return r.blob();
   }
   if(e==='worker'){
     const base=workerBase();if(!base)throw fail('worker_url_missing');
@@ -1706,7 +1729,7 @@ function renderStatus(){
   rows.push([T('st_last'), !lastReply.src?T('st_none'):(lastReply.src==='guest'?T('st_guestUsed'):T('st_byokUsed')+' · '+lastReply.label)]);
   const wMap={none:T('st_nourl'),idle:T('st_idle'),checking:T('st_checking'),ok:T('st_wok'),fail:T('st_wfail')+(wh.err?' ('+wh.err+')':'')};
   rows.push([T('st_wk'), wMap[wh.state]||'']);
-  const vc=cfg.eng==='browser'?T('st_browser'):(cfg.eng==='worker'&&wh.features&&!wh.features.tts?T('st_edgeNoTts'):T('st_ext')+' · '+cfg.eng);
+  const vc=cfg.eng==='browser'?T('st_browser'):T('st_ext')+' · '+(cfg.eng==='elevenlabs'?'ElevenLabs':cfg.prov);
   rows.push([T('st_vc'), vc]);
   rows.push([T('st_lv'), !lastVoice?T('st_none'):(lastVoice.src==='external'?T('st_extUsed'):T('st_brUsed')+(lastVoice.why?' · '+lastVoice.why:''))]);
   renderBadge();renderImgBtn();
@@ -1737,7 +1760,7 @@ async function fetchVoices(){
     const list=(d.voices||[]).map(v=>({id:v.voice_id,name:v.name}));
     if(!list.length){flash(T('noVoices'));return}
     cfg.voiceCache={...(cfg.voiceCache||{}),elevenlabs:list};
-    $('elkey').value=key;$('eng').value='elevenlabs';fillVoices();
+    $('elkey').value=key;$('eng').value='elevenlabs';fillVoices();syncKeyFields();
     flash(T('voicesOk')+' ('+list.length+')');
   }catch(e){flash(T('netfail'))}
 }
@@ -1987,15 +2010,13 @@ function updVisBadge(){
 function fillEngOptions(){
   const sel=$('eng');if(!sel)return;const cur=sel.value,p=cfg.prov;
   const PN={gemini:'Gemini',openai:'OpenAI',anthropic:'Claude',compat:'Custom'}[p]||p;
-  const supports=(p==='gemini'||p==='openai');
   const items=[
-    {v:'provider',t:supports?(T('engProv')+' '+PN+' · '+T('engKey')):(PN+': '+T('provNoShort')),dis:!supports},
+    ...(VREF[p]?[{v:'provider',t:T('engProv')+' '+PN+' · '+T('engKey')}]:[]),
     {v:'browser',t:T('eng_b')},
-    {v:'elevenlabs',t:T('engEleven')},
-    {v:'worker',t:T('eng_w')}];
+    {v:'elevenlabs',t:T('engEleven')}];
   sel.innerHTML='';
-  items.forEach(i=>{const o=document.createElement('option');o.value=i.v;o.textContent=i.t;if(i.dis)o.disabled=true;sel.appendChild(o)});
-  sel.value=(!supports&&cur==='provider')?'browser':(items.some(i=>i.v===cur)?cur:'browser');
+  items.forEach(i=>{const o=document.createElement('option');o.value=i.v;o.textContent=i.t;sel.appendChild(o)});
+  sel.value=items.some(i=>i.v===cur)?cur:'browser';
 }
 function syncDialectState(){
   const ar=$('vlang').value.startsWith('ar');
@@ -2003,7 +2024,7 @@ function syncDialectState(){
 }
 $('vlang').addEventListener('change',syncDialectState);
 const _fss=fillSettingsStatic;fillSettingsStatic=function(){_fss();fillEngOptions()};
-const _fs=fillSettings;fillSettings=function(){_fs();fillEngOptions();syncDialectState()};
+const _fs=fillSettings;fillSettings=function(){_fs();fillEngOptions();if(cfg.eng!=='provider'||VREF[cfg.prov])$('eng').value=cfg.eng;fillVoices();syncDialectState()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('shell').classList.remove('hist-on')});
 /* ---------- final-4: provider tone references (documented names, not fetched) ---------- */
 const VREF={
@@ -2012,6 +2033,24 @@ const VREF={
 };
 function providerVoice(){return cfg.cvoice[cfg.prov]||'default'}
 const _fs4=fillSettings;fillSettings=function(){_fs4();$('longSpeak').checked=!!cfg.autoLong;$('webOn').checked=!!cfg.web};
+/* ---------- v26: provider-aware key fields ---------- */
+function markReq(id,on){const i=$(id);i.required=on;i.setAttribute('aria-invalid',String(on&&!i.value.trim()))}
+function syncKeyFields(){
+  const p=$('prov').value;
+  const PN={gemini:'Google Gemini',openai:'OpenAI',anthropic:'Claude'}[p];
+  $('keyLbl').textContent=PN?T('keyFor').replace('{p}',PN):T('keyFor').replace('{p}',cfg.ui==='ar'?'الخدمة المتوافقة':'Compatible service');
+  const tav=p==='gemini',need=tav&&$('webOn').checked;
+  $('srchwrap').hidden=!tav;
+  $('searchNote').hidden=tav;$('searchNote').textContent=tav?'':T(p==='anthropic'?'sn_claude':'sn_none');
+  $('tvLbl').textContent=T('searchKey');
+  markReq('tvKey',need);
+  markReq('elkey',$('eng').value==='elevenlabs');
+}
+const _fss26=fillSettingsStatic;fillSettingsStatic=function(){_fss26();syncKeyFields()};
+const _fs26=fillSettings;fillSettings=function(){_fs26();syncKeyFields()};
+$('prov').addEventListener('change',()=>{fillVoices();syncKeyFields()});
+['eng','webOn'].forEach(id=>$(id).addEventListener('change',syncKeyFields));
+['tvKey','elkey'].forEach(id=>$(id).addEventListener('input',syncKeyFields));
 /* ---------- mobile media popover (+): moves the 4 media buttons into one menu on <=768px ---------- */
 const MEDIA_IDS=['attBtn','imgBtn','camMain','scrMain'],mqP=matchMedia('(max-width:768px)');
 function closePlus(){const m=$('plusMenu');m.classList.remove('open');m.setAttribute('aria-hidden','true');$('plusBtn').setAttribute('aria-expanded','false')}
@@ -2066,7 +2105,7 @@ function observeIdentity(){
 (async()=>{
   await openDB();
   let s=await kvGet('settings');if(!s){try{s=JSON.parse(localStorage.getItem('wahaj_settings_v2')||'null')||JSON.parse(localStorage.getItem('wahaj')||'null')}catch(e){s=null}}
-  if(s)cfg=Object.assign(JSON.parse(JSON.stringify(DEF)),s);if(cfg.eng==='edge')cfg.eng='worker';if(!['provider','browser','elevenlabs','worker'].includes(cfg.eng))cfg.eng='browser';
+  if(s)cfg=Object.assign(JSON.parse(JSON.stringify(DEF)),s);if(!['provider','browser','elevenlabs'].includes(cfg.eng))cfg.eng='browser';
   let _mig=false;
   if(cfg.models&&GEM_LEGACY.includes(cfg.models.gemini)){cfg.models.gemini=GEM_DEFAULT;_mig=true}
   if(cfg.keys&&cfg.keys.gemini&&!(cfg.models&&cfg.models.gemini)){cfg.models=cfg.models||{};cfg.models.gemini=GEM_DEFAULT;_mig=true}
